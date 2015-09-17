@@ -11,7 +11,8 @@ Provides simple access to:
 * cookies
 
 Try yourself, have fun!
-Object simple usage
+
+Object simple usage:
 ```php
 // Working with object
 $request = new \Core\Http\Request();
