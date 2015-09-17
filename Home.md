@@ -1,5 +1,35 @@
 # Welcome to the PhpCore wiki!
 
+## Http\Url
+Simple incoming URL abstraction
+
+Provides parsed (but not validated) Url object where you can easily access:
+* scheme
+* user
+* pass
+* host
+* port
+* path
+* query
+* fragment - remember: server can not access url fragments, it is here for future implementations
+
+Once you instantiate a new **Url()** all pieces of your incoming url are accessible by get methods.
+
+The query is a little tricky, when you call ``` $url->getQuery();``` you will get an associative array instead of a string.
+
+```php
+// consider http://localhost:5000/path/to/my-index/?query=hello&page=1
+$url = new \Core\Http\Url();
+
+echo $url;                   // prints http://localhost:5000/path/to/my-index/?query=hello&page=1
+echo $url->__toString();     // prints http://localhost:5000/path/to/my-index/?query=hello&page=1
+echo $url->getQuery('page'); // prints 1
+echo $url->getQuery('page'); // prints 'hello'
+var_dump($url->getQuery());  // prints array(2) { ["query"]=> string(5) "hello" ["page"]=> int(1) } 
+```
+
+All others get methods have no tricks, you can call as "dumb gets".
+
 ## Http\Request
 Designed to abstract incoming requests.
 
@@ -47,33 +77,21 @@ echo '<pre>' . __FILE__ . '('.__LINE__.')<br>'
     .  print_r(\Core\Http\Request::getCookies(), true) . '<hr>';
 ```
 
+Check if is ajax request.
 
-## Http\Url
-Simple incoming URL abstraction
-
-Provides parsed (but not validated) Url object where you can easily access:
-* scheme
-* user
-* pass
-* host
-* port
-* path
-* query
-* fragment - remember: server can not access url fragments, it is here for future implementations
-
-Once you instantiate a new **Url()** all pieces of your incoming url are accessible by get methods.
-
-The query is a little tricky, when you call ``` $url->getQuery();``` you will get an associative array instead of a string.
+This method checks the header ```X-Requested-With``` lowercased is equals ```"xmlhttprequest"```
 
 ```php
-// consider http://localhost:5000/path/to/my-index/?query=hello&page=1
-$url = new \Core\Http\Url();
+// staticaly
+if (\Core\Http\Request::isAjax())
+    echo 'It is an ajax request';
+else
+    echo 'It is not ajax request';
 
-echo $url;                   // prints http://localhost:5000/path/to/my-index/?query=hello&page=1
-echo $url->__toString();     // prints http://localhost:5000/path/to/my-index/?query=hello&page=1
-echo $url->getQuery('page'); // prints 1
-echo $url->getQuery('page'); // prints 'hello'
-var_dump($url->getQuery());  // prints array(2) { ["query"]=> string(5) "hello" ["page"]=> int(1) } 
+// object
+$request = new \Core\Http\Request();
+if ($request->isAjax())
+    echo 'It is an ajax request';
+else
+    echo 'It is not ajax request';
 ```
-
-All others get methods have no tricks, you can call as "dumb gets".
