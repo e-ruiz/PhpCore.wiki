@@ -79,7 +79,7 @@ echo '<pre>' . __FILE__ . '('.__LINE__.')<br>'
 
 Check if is ajax request.
 
-This method checks the header ```X-Requested-With``` lowercased is equals ```"xmlhttprequest"```
+This method checks if the header ```X-Requested-With``` lowercased is equals ```"xmlhttprequest"```
 
 ```php
 // staticaly
